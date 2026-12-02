@@ -1,4 +1,5 @@
-﻿<!DOCTYPE html>
+
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -38,8 +39,6 @@
             overflow-x: hidden;
         }
 
-        /* THREE.JS BACKGROUND */
-
         #three-background {
             position: fixed;
             inset: 0;
@@ -53,14 +52,10 @@
             height: 100%;
         }
 
-        /* CONTENT */
-
         .content-layer {
             position: relative;
             z-index: 2;
         }
-
-        /* GLASS EFFECT */
 
         .glass {
             background: rgba(255, 255, 255, .045);
@@ -78,16 +73,12 @@
             background: rgba(255, 255, 255, .075);
         }
 
-        /* GRADIENT TEXT */
-
         .gradient-text {
             background: linear-gradient(100deg, #fff, #22d3ee, #8b5cf6);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
         }
-
-        /* NAVIGATION */
 
         .nav-link {
             color: #a1a1aa;
@@ -100,8 +91,6 @@
             color: #22d3ee;
         }
 
-        /* STICKY NAVBAR FIX */
-
         .site-header {
             position: fixed !important;
             top: 0 !important;
@@ -111,8 +100,6 @@
             z-index: 9999 !important;
         }
 
-        /* SECTION DIVIDER */
-
         .section-line {
             height: 1px;
             background: linear-gradient(90deg,
@@ -120,8 +107,6 @@
                     rgba(34, 211, 238, .45),
                     transparent);
         }
-
-        /* CONTACT CARDS */
 
         .contact-card {
             transition: .35s ease;
@@ -132,8 +117,6 @@
             border-color: rgba(34, 211, 238, .4);
             background: rgba(255, 255, 255, .07);
         }
-
-        /* SOCIAL LINKS */
 
         .social-link {
             display: inline-flex;
@@ -155,8 +138,6 @@
             background: rgba(34, 211, 238, .06);
             transform: translateY(-3px);
         }
-
-        /* CIRCULAR SOCIAL ICONS - FOOTER */
 
         .footer-social {
             display: inline-flex;
@@ -207,8 +188,6 @@
             background: rgba(56, 189, 248, .1);
         }
 
-        /* PLAYFUL SOCIAL ICONS - RIGHT CARD */
-
         .social-fun {
             position: relative;
             display: inline-flex;
@@ -229,50 +208,19 @@
                 box-shadow .3s ease;
         }
 
-        /* BOUNCE ANIMATION */
-
         @keyframes social-bounce {
-            0% {
-                transform: translateY(0) rotate(0deg);
-            }
-
-            25% {
-                transform: translateY(-12px) rotate(-10deg);
-            }
-
-            50% {
-                transform: translateY(2px) rotate(8deg);
-            }
-
-            75% {
-                transform: translateY(-6px) rotate(-5deg);
-            }
-
-            100% {
-                transform: translateY(-5px) rotate(0deg);
-            }
+            0% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-12px) rotate(-10deg); }
+            50% { transform: translateY(2px) rotate(8deg); }
+            75% { transform: translateY(-6px) rotate(-5deg); }
+            100% { transform: translateY(-5px) rotate(0deg); }
         }
 
-        /* ICON WIGGLE */
-
         @keyframes social-wiggle {
-
-            0%,
-            100% {
-                transform: rotate(0deg) scale(1);
-            }
-
-            25% {
-                transform: rotate(-18deg) scale(1.2);
-            }
-
-            50% {
-                transform: rotate(16deg) scale(1.15);
-            }
-
-            75% {
-                transform: rotate(-10deg) scale(1.1);
-            }
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(-18deg) scale(1.2); }
+            50% { transform: rotate(16deg) scale(1.15); }
+            75% { transform: rotate(-10deg) scale(1.1); }
         }
 
         .social-fun:hover {
@@ -287,8 +235,6 @@
         .social-fun:hover i {
             animation: social-wiggle .65s ease;
         }
-
-        /* FUNNY TOOLTIP */
 
         .social-fun::after {
             content: attr(data-tip);
@@ -316,8 +262,6 @@
             visibility: visible;
             transform: translate(-50%, 0) scale(1);
         }
-
-        /* PLATFORM COLORS */
 
         .social-fun.instagram:hover {
             color: #f472b6;
@@ -350,8 +294,6 @@
             background: rgba(56, 189, 248, .12);
         }
 
-        /* DIRECT CONTACT BUTTONS */
-
         .contact-button {
             display: flex;
             align-items: center;
@@ -368,14 +310,10 @@
             transform: translateY(-3px);
         }
 
-        /* REVEAL ANIMATION */
-
         .reveal {
             opacity: 1;
             transform: none;
         }
-
-        /* MOBILE NAVIGATION */
 
         .mobile-nav {
             display: none;
@@ -408,10 +346,144 @@
             background: rgba(34, 211, 238, .07);
         }
 
-        /* RESPONSIVE LAYOUT */
+        /* =================================
+           PROFESSIONAL CONTACT FORM
+        ================================== */
+
+        .inquiry-section {
+            position: relative;
+        }
+
+        .inquiry-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .inquiry-card::before {
+            content: "";
+            position: absolute;
+            top: -180px;
+            right: -120px;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            background: rgba(34, 211, 238, .07);
+            filter: blur(90px);
+            pointer-events: none;
+        }
+
+        .form-field {
+            position: relative;
+        }
+
+        .form-label {
+            display: block;
+            color: #cbd5e1;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .form-control {
+            width: 100%;
+            min-height: 52px;
+            padding: 14px 16px;
+            color: #f8fafc;
+            background: rgba(255, 255, 255, .045);
+            border: 1px solid rgba(255, 255, 255, .12);
+            border-radius: 13px;
+            outline: none;
+            font-family: inherit;
+            font-size: 14px;
+            transition: .3s ease;
+        }
+
+        .form-control::placeholder {
+            color: #64748b;
+        }
+
+        .form-control:focus {
+            border-color: #22d3ee;
+            background: rgba(34, 211, 238, .045);
+            box-shadow: 0 0 0 3px rgba(34, 211, 238, .09);
+        }
+
+        .form-control option {
+            background: #101522;
+            color: white;
+        }
+
+        textarea.form-control {
+            min-height: 160px;
+            resize: vertical;
+        }
+
+        .required-star {
+            color: #22d3ee;
+        }
+
+        .form-submit {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            min-height: 56px;
+            padding: 15px 25px;
+            border-radius: 14px;
+            background: linear-gradient(100deg, #22d3ee, #818cf8);
+            color: #070910;
+            font-size: 15px;
+            font-weight: 800;
+            border: none;
+            cursor: pointer;
+            transition: .3s ease;
+        }
+
+        .form-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(34, 211, 238, .2);
+        }
+
+        .form-submit:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .form-status {
+            display: none;
+            padding: 14px 17px;
+            border-radius: 12px;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 18px;
+        }
+
+        .form-status.success {
+            display: block;
+            color: #86efac;
+            border: 1px solid rgba(34, 197, 94, .3);
+            background: rgba(34, 197, 94, .08);
+        }
+
+        .form-status.error {
+            display: block;
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, .3);
+            background: rgba(239, 68, 68, .08);
+        }
+
+        .privacy-check {
+            accent-color: #22d3ee;
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
 
         @media (max-width: 767px) {
-
             .desktop-nav {
                 display: none;
             }
@@ -443,10 +515,7 @@
             }
         }
 
-        /* EXTRA SMALL PHONES */
-
         @media (max-width: 360px) {
-
             .mobile-nav-link {
                 font-size: 9px;
                 gap: 4px;
@@ -460,11 +529,7 @@
                 font-size: clamp(2rem, 10.5vw, 2.6rem);
             }
 
-            .contact-hero {
-                padding-left: 18px;
-                padding-right: 18px;
-            }
-
+            .contact-hero,
             .contact-section {
                 padding-left: 18px;
                 padding-right: 18px;
@@ -485,19 +550,13 @@
             }
         }
 
-        /* TABLETS */
-
         @media (min-width: 768px) and (max-width: 1023px) {
-
             .contact-heading {
                 font-size: clamp(4rem, 9vw, 6rem);
             }
         }
 
-        /* TOUCH DEVICES */
-
         @media (hover: none) {
-
             .social-fun::after {
                 display: none;
             }
@@ -511,10 +570,7 @@
             }
         }
 
-        /* REDUCED MOTION */
-
         @media (prefers-reduced-motion: reduce) {
-
             *,
             *::before,
             *::after {
@@ -533,27 +589,19 @@
 
 <body>
 
-    <!-- THREE.JS BACKGROUND -->
-
     <div id="three-background" aria-hidden="true"></div>
 
     <div class="content-layer">
 
-        <!-- =================================
-             NAVBAR
-        ================================== -->
+        <!-- NAVBAR -->
 
         <header class="site-header fixed top-0 left-0 right-0 z-50 px-4 md:px-12 py-5">
 
             <nav class="glass max-w-7xl mx-auto rounded-2xl px-5 md:px-7 py-4 flex items-center justify-between">
 
-                <!-- LOGO -->
-
                 <a href="/" class="text-2xl font-black tracking-tight">
                     SR<span class="text-cyan-400">.</span>
                 </a>
-
-                <!-- DESKTOP NAVIGATION LINKS -->
 
                 <div class="desktop-nav hidden md:flex items-center gap-8 text-sm font-medium">
 
@@ -579,9 +627,7 @@
 
                 </div>
 
-                <!-- CTA BUTTON -->
-
-                <a href="#contact-options"
+                <a href="#contact-form"
                     class="inline-flex items-center gap-2 rounded-full bg-cyan-400 text-slate-950 px-5 py-2.5 text-sm font-bold hover:bg-cyan-300 transition">
 
                     <i class="fa-regular fa-paper-plane"></i>
@@ -590,8 +636,6 @@
                 </a>
 
             </nav>
-
-            <!-- MOBILE NAVIGATION -->
 
             <nav class="mobile-nav md:hidden glass max-w-7xl mx-auto mt-2 rounded-xl px-1 py-2 grid grid-cols-5 gap-1"
                 aria-label="Mobile navigation">
@@ -626,13 +670,11 @@
         </header>
 
 
-        <!-- =================================
-             MAIN CONTENT
-        ================================== -->
+        <!-- MAIN CONTENT -->
 
         <main>
 
-            <!-- HERO SECTION -->
+            <!-- HERO -->
 
             <section class="contact-hero min-h-[65vh] flex items-center px-6 md:px-16 pt-40 pb-16">
 
@@ -642,8 +684,7 @@
                         05 / GET IN TOUCH
                     </p>
 
-                    <h1
-                        class="contact-heading text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-black tracking-tighter leading-[.9] reveal">
+                    <h1 class="contact-heading text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-black tracking-tighter leading-[.9] reveal">
 
                         LET'S<br>
 
@@ -703,12 +744,7 @@
 
                             </p>
 
-
-                            <!-- INFORMATION CARDS -->
-
                             <div class="grid sm:grid-cols-2 gap-5 mt-10">
-
-                                <!-- EMAIL CARD -->
 
                                 <div class="glass contact-card rounded-2xl p-6">
 
@@ -716,9 +752,7 @@
                                         <i class="fa-solid fa-envelope"></i>
                                     </div>
 
-                                    <h3 class="font-bold mt-4">
-                                        Email
-                                    </h3>
+                                    <h3 class="font-bold mt-4">Email</h3>
 
                                     <p class="text-slate-500 text-sm mt-2">
                                         For general inquiries and collaboration
@@ -734,18 +768,13 @@
 
                                 </div>
 
-
-                                <!-- PROJECTS CARD -->
-
                                 <div class="glass contact-card rounded-2xl p-6">
 
                                     <div class="text-2xl text-violet-300">
                                         <i class="fa-solid fa-folder-open"></i>
                                     </div>
 
-                                    <h3 class="font-bold mt-4">
-                                        Projects
-                                    </h3>
+                                    <h3 class="font-bold mt-4">Projects</h3>
 
                                     <p class="text-slate-500 text-sm mt-2">
                                         Web development and learning
@@ -763,9 +792,6 @@
 
                             </div>
 
-
-                            <!-- CURRENT INTERESTS -->
-
                             <div class="glass rounded-2xl p-6 mt-5">
 
                                 <p class="text-slate-400 text-sm font-semibold">
@@ -774,18 +800,15 @@
 
                                 <div class="flex flex-wrap gap-2 mt-4">
 
-                                    <span
-                                        class="rounded-full bg-cyan-400/10 border border-cyan-400/20 px-4 py-2 text-xs text-cyan-200">
+                                    <span class="rounded-full bg-cyan-400/10 border border-cyan-400/20 px-4 py-2 text-xs text-cyan-200">
                                         Full-Stack Development
                                     </span>
 
-                                    <span
-                                        class="rounded-full bg-violet-400/10 border border-violet-400/20 px-4 py-2 text-xs text-violet-200">
+                                    <span class="rounded-full bg-violet-400/10 border border-violet-400/20 px-4 py-2 text-xs text-violet-200">
                                         Cybersecurity
                                     </span>
 
-                                    <span
-                                        class="rounded-full bg-blue-400/10 border border-blue-400/20 px-4 py-2 text-xs text-blue-200">
+                                    <span class="rounded-full bg-blue-400/10 border border-blue-400/20 px-4 py-2 text-xs text-blue-200">
                                         Collaboration
                                     </span>
 
@@ -805,7 +828,6 @@
                             </p>
 
                             <h2 class="text-3xl md:text-4xl font-bold">
-
                                 Connect With Me.
                             </h2>
 
@@ -818,9 +840,6 @@
 
                             </p>
 
-
-                            <!-- PLAYFUL SOCIAL PLATFORMS -->
-
                             <div class="mt-9">
 
                                 <h3 class="text-sm font-bold text-slate-300 mb-7 flex items-center gap-2">
@@ -831,54 +850,40 @@
 
                                 <div class="flex flex-wrap items-center gap-5">
 
-                                    <!-- INSTAGRAM -->
-
                                     <a href="https://www.instagram.com/sunilchhetrii3/" target="_blank"
-                                        rel="noopener noreferrer" aria-label="Instagram" title="Instagram"
+                                        rel="noopener noreferrer" aria-label="Instagram"
                                         data-tip="Instagram - Say cheese!" class="social-fun instagram">
 
                                         <i class="fa-brands fa-instagram"></i>
 
                                     </a>
 
-
-                                    <!-- FACEBOOK -->
-
                                     <a href="https://www.facebook.com/profile.php?id=61578550240858" target="_blank"
-                                        rel="noopener noreferrer" aria-label="Facebook" title="Facebook"
+                                        rel="noopener noreferrer" aria-label="Facebook"
                                         data-tip="Facebook - Social connections!" class="social-fun facebook">
 
                                         <i class="fa-brands fa-facebook-f"></i>
 
                                     </a>
 
-
-                                    <!-- TIKTOK -->
-
                                     <a href="https://www.tiktok.com/@sunil.chhetri122?lang=en" target="_blank"
-                                        rel="noopener noreferrer" aria-label="TikTok" title="TikTok"
+                                        rel="noopener noreferrer" aria-label="TikTok"
                                         data-tip="TikTok - Short videos!" class="social-fun tiktok">
 
                                         <i class="fa-brands fa-tiktok"></i>
 
                                     </a>
 
-
-                                    <!-- GITHUB -->
-
                                     <a href="https://github.com/sunilratoki3-hash" target="_blank"
-                                        rel="noopener noreferrer" aria-label="GitHub" title="GitHub"
+                                        rel="noopener noreferrer" aria-label="GitHub"
                                         data-tip="GitHub - Explore my code!" class="social-fun github">
 
                                         <i class="fa-brands fa-github"></i>
 
                                     </a>
 
-
-                                    <!-- LINKEDIN -->
-
                                     <a href="https://www.linkedin.com/in/sunil-ratoki-669823344/" target="_blank"
-                                        rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"
+                                        rel="noopener noreferrer" aria-label="LinkedIn"
                                         data-tip="LinkedIn - Professional connections!" class="social-fun linkedin">
 
                                         <i class="fa-brands fa-linkedin-in"></i>
@@ -889,13 +894,7 @@
 
                             </div>
 
-
-                            <!-- DIVIDER -->
-
                             <div class="section-line my-9"></div>
-
-
-                            <!-- DIRECT CONTACT OPTIONS -->
 
                             <h3 class="text-sm font-bold text-slate-300 mb-5 flex items-center gap-2">
                                 <i class="fa-solid fa-comments text-cyan-400"></i>
@@ -903,8 +902,6 @@
                             </h3>
 
                             <div class="flex flex-col gap-4">
-
-                                <!-- WHATSAPP -->
 
                                 <a href="https://wa.me/9779705027656?text=Hello%20Sunil%2C%20I%20visited%20your%20portfolio."
                                     target="_blank" rel="noopener noreferrer"
@@ -916,9 +913,6 @@
 
                                 </a>
 
-
-                                <!-- EMAIL -->
-
                                 <a href="mailto:sunilratoki3@gmail.com?subject=Portfolio%20Inquiry"
                                     class="contact-button bg-violet-500 text-white hover:bg-violet-400">
 
@@ -927,9 +921,6 @@
                                     <i class="fa-solid fa-arrow-up-right-from-square ml-2 text-xs"></i>
 
                                 </a>
-
-
-                                <!-- PHONE -->
 
                                 <a href="tel:+9779705027656"
                                     class="contact-button bg-cyan-400 text-slate-950 hover:bg-cyan-300">
@@ -945,6 +936,384 @@
                             <p class="text-xs text-slate-500 mt-6 text-center">
                                 Available for learning, collaboration and meaningful connections.
                             </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 PROFESSIONAL INQUIRY FORM
+            ================================== -->
+
+            <section id="contact-form" class="inquiry-section px-6 md:px-16 py-20">
+
+                <div class="max-w-5xl mx-auto">
+
+                    <div class="section-line mb-16"></div>
+
+                    <div class="text-center mb-12">
+
+                        <p class="text-cyan-400 text-xs tracking-[.4em] font-bold mb-5">
+                            HAVE A PROJECT IN MIND?
+                        </p>
+
+                        <h2 class="text-4xl md:text-6xl font-black tracking-tight">
+
+                            LET'S WORK<br>
+
+                            <span class="gradient-text">TOGETHER.</span>
+
+                        </h2>
+
+                        <p class="text-slate-400 mt-6 max-w-2xl mx-auto leading-8">
+
+                            Tell me about your idea, project, or collaboration.
+                            Fill out the form below and I'll get back to you.
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- FORM CARD -->
+
+                    <div class="glass inquiry-card rounded-3xl p-7 md:p-12">
+
+                        <div class="relative z-10">
+
+                            <div class="flex items-center gap-4 mb-9">
+
+                                <div class="w-12 h-12 rounded-xl bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center text-cyan-300 text-xl">
+
+                                    <i class="fa-solid fa-paper-plane"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <h3 class="text-xl md:text-2xl font-bold">
+                                        Send an Inquiry
+                                    </h3>
+
+                                    <p class="text-slate-500 text-sm mt-1">
+                                        I'll respond as soon as possible.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- FORMSPREE FORM -->
+
+                            <form id="portfolioContactForm"
+                                action="https://formspree.io/f/mzernjon"
+                                method="POST">
+
+                                <!-- EMAIL SUBJECT -->
+
+                                <input type="hidden" name="_subject"
+                                    value="New Portfolio Inquiry - Sunil Ratoki">
+
+                                <!-- FULL NAME -->
+
+                                <div class="grid md:grid-cols-2 gap-6">
+
+                                    <div class="form-field">
+
+                                        <label for="fullName" class="form-label">
+                                            Full Name <span class="required-star">*</span>
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            id="fullName"
+                                            name="Full Name"
+                                            class="form-control"
+                                            placeholder="Enter your full name"
+                                            autocomplete="name"
+                                            minlength="2"
+                                            maxlength="100"
+                                            required>
+
+                                    </div>
+
+
+                                    <!-- EMAIL -->
+
+                                    <div class="form-field">
+
+                                        <label for="email" class="form-label">
+                                            Email Address <span class="required-star">*</span>
+                                        </label>
+
+                                        <input
+                                            type="email"
+                                            id="email"
+                                            name="Email"
+                                            class="form-control"
+                                            placeholder="example@email.com"
+                                            autocomplete="email"
+                                            maxlength="254"
+                                            required>
+
+                                    </div>
+
+
+                                    <!-- PHONE -->
+
+                                    <div class="form-field">
+
+                                        <label for="phone" class="form-label">
+                                            Phone Number <span class="required-star">*</span>
+                                        </label>
+
+                                        <input
+                                            type="tel"
+                                            id="phone"
+                                            name="Phone Number"
+                                            class="form-control"
+                                            placeholder="+977 98XXXXXXXX"
+                                            autocomplete="tel"
+                                            maxlength="25"
+                                            pattern="[+0-9() -]{7,25}"
+                                            title="Enter a valid phone number"
+                                            required>
+
+                                    </div>
+
+
+                                    <!-- COMPANY -->
+
+                                    <div class="form-field">
+
+                                        <label for="company" class="form-label">
+                                            Company / Organization
+                                            <span class="text-slate-500">(Optional)</span>
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            id="company"
+                                            name="Company / Organization"
+                                            class="form-control"
+                                            placeholder="Your company or organization"
+                                            autocomplete="organization"
+                                            maxlength="120">
+
+                                    </div>
+
+
+                                    <!-- INQUIRY TYPE -->
+
+                                    <div class="form-field">
+
+                                        <label for="inquiryType" class="form-label">
+                                            Inquiry Type <span class="required-star">*</span>
+                                        </label>
+
+                                        <select
+                                            id="inquiryType"
+                                            name="Inquiry Type"
+                                            class="form-control"
+                                            required>
+
+                                            <option value="" disabled selected>
+                                                Select inquiry type
+                                            </option>
+
+                                            <option value="Website Development">
+                                                Website Development
+                                            </option>
+
+                                            <option value="Full-Stack Development">
+                                                Full-Stack Development
+                                            </option>
+
+                                            <option value="Freelance Project">
+                                                Freelance Project
+                                            </option>
+
+                                            <option value="Cybersecurity">
+                                                Cybersecurity
+                                            </option>
+
+                                            <option value="Collaboration">
+                                                Collaboration
+                                            </option>
+
+                                            <option value="Business Inquiry">
+                                                Business Inquiry
+                                            </option>
+
+                                            <option value="Other">
+                                                Other
+                                            </option>
+
+                                        </select>
+
+                                    </div>
+
+
+                                    <!-- BUDGET -->
+
+                                    <div class="form-field">
+
+                                        <label for="budget" class="form-label">
+                                            Estimated Budget
+                                            <span class="text-slate-500">(Optional)</span>
+                                        </label>
+
+                                        <select
+                                            id="budget"
+                                            name="Estimated Budget"
+                                            class="form-control">
+
+                                            <option value="" selected>
+                                                Select budget range
+                                            </option>
+
+                                            <option value="Under NPR 5,000">
+                                                Under NPR 5,000
+                                            </option>
+
+                                            <option value="NPR 5,000 - 15,000">
+                                                NPR 5,000 - 15,000
+                                            </option>
+
+                                            <option value="NPR 15,000 - 30,000">
+                                                NPR 15,000 - 30,000
+                                            </option>
+
+                                            <option value="NPR 30,000 - 50,000">
+                                                NPR 30,000 - 50,000
+                                            </option>
+
+                                            <option value="NPR 50,000+">
+                                                NPR 50,000+
+                                            </option>
+
+                                            <option value="Not decided yet">
+                                                Not decided yet
+                                            </option>
+
+                                        </select>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- SUBJECT -->
+
+                                <div class="form-field mt-6">
+
+                                    <label for="subject" class="form-label">
+                                        Subject <span class="required-star">*</span>
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="subject"
+                                        name="Subject"
+                                        class="form-control"
+                                        placeholder="What would you like to discuss?"
+                                        maxlength="150"
+                                        required>
+
+                                </div>
+
+
+                                <!-- MESSAGE -->
+
+                                <div class="form-field mt-6">
+
+                                    <label for="message" class="form-label">
+                                        Project Details / Message
+                                        <span class="required-star">*</span>
+                                    </label>
+
+                                    <textarea
+                                        id="message"
+                                        name="Message"
+                                        class="form-control"
+                                        placeholder="Tell me about your project, requirements, goals, timeline, or anything you'd like to discuss..."
+                                        minlength="10"
+                                        maxlength="5000"
+                                        required></textarea>
+
+                                    <p class="text-xs text-slate-500 mt-2">
+                                        Please provide enough information to help me understand your requirements.
+                                    </p>
+
+                                </div>
+
+
+                                <!-- PRIVACY CONSENT -->
+
+                                <div class="flex items-start gap-3 mt-7">
+
+                                    <input
+                                        type="checkbox"
+                                        id="privacyConsent"
+                                        name="Privacy Consent"
+                                        value="Agreed"
+                                        class="privacy-check"
+                                        required>
+
+                                    <label for="privacyConsent"
+                                        class="text-xs text-slate-400 leading-6">
+
+                                        I agree that the information provided above
+                                        may be used to respond to my inquiry.
+                                        <span class="required-star">*</span>
+
+                                    </label>
+
+                                </div>
+
+
+                                <!-- SUBMIT BUTTON -->
+
+                                <button
+                                    type="submit"
+                                    id="submitButton"
+                                    class="form-submit mt-8">
+
+                                    <span id="buttonText">
+                                        Send Message
+                                    </span>
+
+                                    <i id="buttonIcon"
+                                        class="fa-solid fa-paper-plane"></i>
+
+                                </button>
+
+
+                                <!-- STATUS MESSAGE -->
+
+                                <div
+                                    id="formStatus"
+                                    class="form-status"
+                                    role="status"
+                                    aria-live="polite">
+                                </div>
+
+
+                                <p class="text-center text-xs text-slate-500 mt-5">
+
+                                    <i class="fa-solid fa-lock text-cyan-400 mr-1"></i>
+
+                                    Your information is used to respond to your inquiry.
+
+                                </p>
+
+                            </form>
 
                         </div>
 
@@ -1001,9 +1370,7 @@
         </main>
 
 
-        <!-- =================================
-             FOOTER
-        ================================== -->
+        <!-- FOOTER -->
 
         <footer class="px-6 md:px-16 pt-16 pb-8">
 
@@ -1012,8 +1379,6 @@
                 <div class="glass rounded-3xl p-8 md:p-12">
 
                     <div class="grid md:grid-cols-2 gap-10">
-
-                        <!-- BRAND -->
 
                         <div>
 
@@ -1031,52 +1396,55 @@
                         </div>
 
 
-                        <!-- FOOTER SOCIAL ICONS -->
+                        <!-- FOOTER SOCIAL LINKS -->
 
                         <div>
 
                             <h3 class="text-lg font-bold mb-5 flex items-center gap-2">
+
                                 <i class="fa-solid fa-share-nodes text-cyan-400"></i>
 
                                 Connect With Me
+
                             </h3>
 
                             <div class="flex flex-wrap gap-3">
 
-                                <a href="https://www.instagram.com/sunilchhetrii3/" target="_blank"
-                                    rel="noopener noreferrer" aria-label="Instagram" title="Instagram"
-                                    class="footer-social instagram">
+                                <a href="https://www.instagram.com/sunilchhetrii3/"
+                                    target="_blank" rel="noopener noreferrer"
+                                    aria-label="Instagram" class="footer-social instagram">
 
                                     <i class="fa-brands fa-instagram text-xl"></i>
 
                                 </a>
 
-                                <a href="https://www.facebook.com/profile.php?id=61578550240858" target="_blank"
-                                    rel="noopener noreferrer" aria-label="Facebook" title="Facebook"
-                                    class="footer-social facebook">
+                                <a href="https://www.facebook.com/profile.php?id=61578550240858"
+                                    target="_blank" rel="noopener noreferrer"
+                                    aria-label="Facebook" class="footer-social facebook">
 
                                     <i class="fa-brands fa-facebook-f text-xl"></i>
 
                                 </a>
 
-                                <a href="https://www.tiktok.com/@sunil.chhetri122?lang=en" target="_blank"
-                                    rel="noopener noreferrer" aria-label="TikTok" title="TikTok"
-                                    class="footer-social tiktok">
+                                <a href="https://www.tiktok.com/@sunil.chhetri122?lang=en"
+                                    target="_blank" rel="noopener noreferrer"
+                                    aria-label="TikTok" class="footer-social tiktok">
 
                                     <i class="fa-brands fa-tiktok text-xl"></i>
 
                                 </a>
 
-                                <a href="https://github.com/sunilratoki3-hash" target="_blank" rel="noopener noreferrer"
-                                    aria-label="GitHub" title="GitHub" class="footer-social github">
+                                <a href="https://github.com/sunilratoki3-hash"
+                                    target="_blank" rel="noopener noreferrer"
+                                    aria-label="GitHub" class="footer-social github">
 
                                     <i class="fa-brands fa-github text-xl"></i>
 
                                 </a>
 
-                                <a href="https://www.linkedin.com/in/sunil-ratoki-669823344/" target="_blank"
-                                    rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"
-                                    class="footer-social linkedin">
+                                <a href="https://www.linkedin.com/in/sunil-ratoki-669823344/"
+                                    target="_blank" rel="noopener noreferrer"
+                                    aria-label="LinkedIn" class="footer-social linkedin">
 
                                     <i class="fa-brands fa-linkedin-in text-xl"></i>
 
@@ -1124,8 +1492,6 @@
                     </div>
 
 
-                    <!-- DIVIDER -->
-
                     <div class="section-line my-9"></div>
 
 
@@ -1144,6 +1510,7 @@
                             <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-xs"></i>
 
                         </a>
+
                     </div>
 
                 </div>
@@ -1153,6 +1520,137 @@
         </footer>
 
     </div>
+
+
+    <!-- =================================
+         CONTACT FORM JAVASCRIPT
+    ================================== -->
+
+    <script>
+
+        const contactForm = document.getElementById("portfolioContactForm");
+
+        const submitButton = document.getElementById("submitButton");
+
+        const buttonText = document.getElementById("buttonText");
+
+        const buttonIcon = document.getElementById("buttonIcon");
+
+        const formStatus = document.getElementById("formStatus");
+
+
+        contactForm.addEventListener("submit", async function (event) {
+
+            event.preventDefault();
+
+            // Prevent multiple submissions
+
+            if (submitButton.disabled) return;
+
+            // Loading state
+
+            submitButton.disabled = true;
+
+            buttonText.textContent = "Sending Message...";
+
+            buttonIcon.className = "fa-solid fa-spinner fa-spin";
+
+            formStatus.className = "form-status";
+
+            formStatus.textContent = "";
+
+
+            try {
+
+                const response = await fetch(contactForm.action, {
+
+                    method: "POST",
+
+                    body: new FormData(contactForm),
+
+                    headers: {
+                        "Accept": "application/json"
+                    }
+
+                });
+
+
+                if (response.ok) {
+
+                    // Success
+
+                    formStatus.className = "form-status success";
+
+                    formStatus.innerHTML = `
+                        <i class="fa-solid fa-circle-check mr-2"></i>
+                        <strong>Message sent successfully!</strong>
+                        Thank you for contacting me. I'll get back to you as soon as possible.
+                    `;
+
+                    contactForm.reset();
+
+                } else {
+
+                    // Formspree error
+
+                    const data = await response.json().catch(() => ({}));
+
+                    throw new Error(
+                        data.errors?.map(error => error.message).join(", ")
+                        || "Unable to send your message. Please try again."
+                    );
+
+                }
+
+            } catch (error) {
+
+                // Error
+
+                formStatus.className = "form-status error";
+
+                formStatus.innerHTML = `
+                    <i class="fa-solid fa-circle-exclamation mr-2"></i>
+                    <strong>Message not sent.</strong>
+                    ${escapeHTML(error.message)}
+                    Please try again or contact me directly through email.
+                `;
+
+            } finally {
+
+                // Restore button
+
+                submitButton.disabled = false;
+
+                buttonText.textContent = "Send Message";
+
+                buttonIcon.className = "fa-solid fa-paper-plane";
+
+            }
+
+        });
+
+
+        // Safely display error messages
+
+        function escapeHTML(value) {
+
+            return String(value).replace(/[&<>"']/g, function (character) {
+
+                const entities = {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#039;"
+                };
+
+                return entities[character];
+
+            });
+
+        }
+
+    </script>
 
 </body>
 
