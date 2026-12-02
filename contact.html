@@ -1522,156 +1522,159 @@
     </div>
 
 
-    <!-- =================================
-         CONTACT FORM JAVASCRIPT
-    ================================== -->
+   <!-- =================================
+     CONTACT FORM JAVASCRIPT
+================================== -->
 
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
-        emailjs.init({
-    publicKey: "2sJR4oJWFCyZSKUdJ"
-});
-        const contactForm = document.getElementById("portfolioContactForm");
+<!-- EmailJS SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
-        const submitButton = document.getElementById("submitButton");
+<script>
+    // Initialize EmailJS
+    emailjs.init({
+        publicKey: "2sJR4oJWFCyZSKUdJ"
+    });
 
-        const buttonText = document.getElementById("buttonText");
+    // Form elements
+    const contactForm = document.getElementById("portfolioContactForm");
+    const submitButton = document.getElementById("submitButton");
+    const buttonText = document.getElementById("buttonText");
+    const buttonIcon = document.getElementById("buttonIcon");
+    const formStatus = document.getElementById("formStatus");
 
-        const buttonIcon = document.getElementById("buttonIcon");
+    // Submit form
+    contactForm.addEventListener("submit", async function (event) {
 
-        const formStatus = document.getElementById("formStatus");
+        // Prevent Formspree redirect
+        event.preventDefault();
 
+        if (submitButton.disabled) return;
 
-        contactForm.addEventListener("submit", async function (event) {
+        // Loading state
+        submitButton.disabled = true;
+        buttonText.textContent = "Sending Message...";
+        buttonIcon.className = "fa-solid fa-spinner fa-spin";
 
-            event.preventDefault();
+        formStatus.className = "form-status";
+        formStatus.textContent = "";
 
-            // Prevent multiple submissions
+        // Collect form data
+        const formData = new FormData(contactForm);
 
-            if (submitButton.disabled) return;
+        try {
 
-            // Loading state
+            // STEP 1: Submit inquiry to Formspree
+            const response = await fetch(contactForm.action, {
+                method: "POST",
+                body: formData,
+                headers: {
+                    "Accept": "application/json"
+                }
+            });
 
-            submitButton.disabled = true;
+            if (!response.ok) {
+                const data = await response.json().catch(() => ({}));
 
-            buttonText.textContent = "Sending Message...";
+                throw new Error(
+                    data.errors?.map(error => error.message).join(", ")
+                    || "Unable to send your message. Please try again."
+                );
+            }
 
-            buttonIcon.className = "fa-solid fa-spinner fa-spin";
-
-            formStatus.className = "form-status";
-
-            formStatus.textContent = "";
-
+            // STEP 2: Send confirmation email to visitor
+            let confirmationSent = false;
 
             try {
 
-                const response = await fetch(contactForm.action, {
-
-                    method: "POST",
-
-                    body: new FormData(contactForm),
-
-                    headers: {
-                        "Accept": "application/json"
+                await emailjs.send(
+                    "service_qee0jic",
+                    "template_i6wdlsa",
+                    {
+                        name: formData.get("Full Name"),
+                        email: formData.get("Email"),
+                        message: formData.get("Message")
                     }
+                );
 
-                });
+                confirmationSent = true;
+                console.log("EmailJS: Confirmation email sent successfully.");
 
+            } catch (emailError) {
 
-                if (response.ok) {
-// Send confirmation email to the client
-const formData = new FormData(contactForm);
-
-try {
-    await emailjs.send(
-        "service_qee0jic",
-        "template_i6wdlsa",
-        {
-            name: formData.get("Full Name"),
-            email: formData.get("Email"),
-            message: formData.get("Message")
-        }
-    );
-
-    console.log("Client confirmation email sent.");
-
-} catch (emailError) {
-    console.error("EmailJS confirmation failed:", emailError);
-}
-                    // Success
-
-                    formStatus.className = "form-status success";
-
-                    formStatus.innerHTML = `
-                        <i class="fa-solid fa-circle-check mr-2"></i>
-                        <strong>Message sent successfully!</strong>
-                        Thank you for contacting me. I'll get back to you as soon as possible.
-                    `;
-
-                    contactForm.reset();
-
-                } else {
-
-                    // Formspree error
-
-                    const data = await response.json().catch(() => ({}));
-
-                    throw new Error(
-                        data.errors?.map(error => error.message).join(", ")
-                        || "Unable to send your message. Please try again."
-                    );
-
-                }
-
-            } catch (error) {
-
-                // Error
-
-                formStatus.className = "form-status error";
-
-                formStatus.innerHTML = `
-                    <i class="fa-solid fa-circle-exclamation mr-2"></i>
-                    <strong>Message not sent.</strong>
-                    ${escapeHTML(error.message)}
-                    Please try again or contact me directly through email.
-                `;
-
-            } finally {
-
-                // Restore button
-
-                submitButton.disabled = false;
-
-                buttonText.textContent = "Send Message";
-
-                buttonIcon.className = "fa-solid fa-paper-plane";
+                console.error("EmailJS Error:", emailError);
 
             }
 
-        });
+            // STEP 3: Show custom success message
+            formStatus.className = "form-status success";
 
+            if (confirmationSent) {
 
-        // Safely display error messages
+                formStatus.innerHTML = `
+                    <i class="fa-solid fa-circle-check mr-2"></i>
+                    <strong>Message sent successfully!</strong>
+                    Thank you for contacting me. Your inquiry has been received,
+                    and a confirmation email has been sent to your inbox.
+                    I'll get back to you as soon as possible.
+                `;
 
-        function escapeHTML(value) {
+            } else {
 
-            return String(value).replace(/[&<>"']/g, function (character) {
+                formStatus.innerHTML = `
+                    <i class="fa-solid fa-circle-check mr-2"></i>
+                    <strong>Your inquiry was received successfully!</strong>
+                    Thank you for contacting me. Your message has reached my inbox.
+                    However, we couldn't send your confirmation email.
+                `;
 
-                const entities = {
-                    "&": "&amp;",
-                    "<": "&lt;",
-                    ">": "&gt;",
-                    '"': "&quot;",
-                    "'": "&#039;"
-                };
+            }
 
-                return entities[character];
+            // Reset form
+            contactForm.reset();
 
-            });
+        } catch (error) {
+
+            console.error("Form Submission Error:", error);
+
+            formStatus.className = "form-status error";
+
+            formStatus.innerHTML = `
+                <i class="fa-solid fa-circle-exclamation mr-2"></i>
+                <strong>Message not sent.</strong>
+                ${escapeHTML(error.message)}
+                Please try again or contact me directly through email.
+            `;
+
+        } finally {
+
+            // Restore submit button
+            submitButton.disabled = false;
+            buttonText.textContent = "Send Message";
+            buttonIcon.className = "fa-solid fa-paper-plane";
 
         }
 
-    </script>
+    });
 
+    // Safely display error messages
+    function escapeHTML(value) {
+
+        return String(value).replace(/[&<>"']/g, function (character) {
+
+            const entities = {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            };
+
+            return entities[character];
+
+        });
+
+    }
+</script>
 </body>
 
 </html>
