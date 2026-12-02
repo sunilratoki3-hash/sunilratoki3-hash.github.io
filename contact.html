@@ -1526,8 +1526,10 @@
          CONTACT FORM JAVASCRIPT
     ================================== -->
 
-    <script>
-
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+        emailjs.init({
+    publicKey: "2sJR4oJWFCyZSKUdJ"
+});
         const contactForm = document.getElementById("portfolioContactForm");
 
         const submitButton = document.getElementById("submitButton");
@@ -1576,7 +1578,25 @@
 
 
                 if (response.ok) {
+// Send confirmation email to the client
+const formData = new FormData(contactForm);
 
+try {
+    await emailjs.send(
+        "service_qee0jic",
+        "template_i6wdlsa",
+        {
+            name: formData.get("Full Name"),
+            email: formData.get("Email"),
+            message: formData.get("Message")
+        }
+    );
+
+    console.log("Client confirmation email sent.");
+
+} catch (emailError) {
+    console.error("EmailJS confirmation failed:", emailError);
+}
                     // Success
 
                     formStatus.className = "form-status success";
